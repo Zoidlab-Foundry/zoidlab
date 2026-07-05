@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects, statusLabel } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+
+function dotClass(status) {
+  if (status === 'upcoming') return 'dot up';
+  if (status === 'in-lab') return 'dot lab';
+  return 'dot';
+}
+
+const cta = project.access === 'request'
+  ? { label: 'REQUEST ACCESS', note: project.deliverables }
+  : { label: 'JOIN THE WAITLIST', note: project.deliverables };
+---
+<Base title={`${project.name} — ZOIDLAB`} description={project.tagline}>
+  <article class="detail">
+    <div class="lbl">
+      <span class="kd">{project.kind}</span>
+      <span class="stt"><i class={dotClass(project.status)}></i>{statusLabel[project.status]}</span>
+    </div>
+    <h1>{project.name}</h1>
+    <p class="tagline">{project.tagline}</p>
+
+    <div class="body">
+      {project.body.map((para) => <p>{para}</p>)}
+    </div>
+
+    <div class="stackrow">
+      {project.stack.map((s) => <span class="chip">{s}</span>)}
+    </div>
+
+    <div class="accessbox">
+      <div class="in2">
+        <p><b>{cta.note}</b> Access is granted after a quick review — see the access page for how it works.</p>
+        <a class="pill solid" href={`/access?project=${project.slug}`}>{cta.label}</a>
+      </div>
+    </div>
+  </article>
+</Base>

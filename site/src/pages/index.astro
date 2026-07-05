@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, statusLabel } from '../data/projects.js';
+
+const live = projects.filter((p) => p.status === 'live' || p.status === 'beta').length;
+const inLab = projects.filter((p) => p.status === 'in-lab').length;
+const upcoming = projects.filter((p) => p.status === 'upcoming').length;
+
+function dotClass(status) {
+  if (status === 'upcoming') return 'dot up';
+  if (status === 'in-lab') return 'dot lab';
+  return 'dot';
+}
+---
+<Base>
+  <section class="hero">
+    <div class="eyebrow">THE LIVING LAB OF NYQUEST.AI</div>
+    <h1 class="display">Where Nyquest<br><em>experiments in public</em>.</h1>
+    <p class="sub">
+      Apps, MCP servers, and AI tools grown in the open. Register to get early access —
+      the private repo or a runnable prototype — while these are still on the bench. The
+      strongest graduate into Nyquest.
+    </p>
+    <a class="pill solid" href="/access">REQUEST ACCESS</a>
+  </section>
+
+  <div class="vitals">
+    <div><b>{projects.length}</b>PROJECTS</div>
+    <div><b>{inLab}</b>IN LAB</div>
+    <div><b>{upcoming}</b>UPCOMING</div>
+    <div><b>{live}</b>LIVE</div>
+  </div>
+
+  <section class="cards" id="projects">
+    {projects.map((p) => (
+      <a class="pc" data-tilt href={`/p/${p.slug}`}>
+        <div class="in2">
+          <div class="lbl">
+            <span class="kd">{p.kind}</span>
+            <span class="stt"><i class={dotClass(p.status)}></i>{statusLabel[p.status]}</span>
+          </div>
+          <h3>{p.name}</h3>
+          <p>{p.blurb}</p>
+        </div>
+      </a>
+    ))}
+  </section>
+</Base>

@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects.js';
+---
+<Base title="Request access — ZOIDLAB" description="Register for early access to zoidlab experimental tools.">
+  <section class="hero" style="padding-bottom:34px;">
+    <div class="eyebrow">EARLY ACCESS</div>
+    <h1 class="display" style="font-size:clamp(34px,5vw,58px);">Get on the <em>inside</em>.</h1>
+    <p class="sub">
+      Register once. We review every request by hand — usually within a day. Once you're
+      approved, you get a private link to either <b style="color:var(--tx)">join the repo</b>
+      or <b style="color:var(--tx)">download a secrets-cleared prototype</b> with full docs.
+    </p>
+  </section>
+
+  <div class="formcard">
+    <div class="in2">
+      <form id="regform">
+        <div class="field">
+          <label for="name">YOUR NAME</label>
+          <input type="text" id="name" name="name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">EMAIL</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="project">WHICH PROJECT</label>
+          <select id="project" name="project" required>
+            <option value="">Select a project…</option>
+            {projects.map((p) => <option value={p.slug}>{p.name}</option>)}
+            <option value="all">Everything in the lab</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>WHAT DO YOU WANT</label>
+          <div class="radios">
+            <label>
+              <input type="radio" name="want" value="repo" checked />
+              <span>Repo access<small>Add me to the private GitHub repo</small></span>
+            </label>
+            <label>
+              <input type="radio" name="want" value="download" />
+              <span>Prototype download<small>Secrets-cleared build + documentation</small></span>
+            </label>
+            <label>
+              <input type="radio" name="want" value="either" />
+              <span>Either is fine<small>Whatever's the fastest way in</small></span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="github">GITHUB USERNAME <span style="color:var(--dm)">(if you want repo access)</span></label>
+          <input type="text" id="github" name="github" autocomplete="off" placeholder="octocat" />
+        </div>
+        <div class="field">
+          <label for="reason">WHAT ARE YOU BUILDING? <span style="color:var(--dm)">(optional)</span></label>
+          <textarea id="reason" name="reason" placeholder="A sentence on how you'd use it helps us approve faster."></textarea>
+        </div>
+
+        <div class="submitrow">
+          <button type="submit" class="pill solid" id="submitbtn">SUBMIT REQUEST</button>
+          <span class="formnote">No spam. We only email you about your access.</span>
+        </div>
+        <div class="err" id="err"></div>
+      </form>
+
+      <div class="success" id="success">
+        <h3 class="gradtext">Request received.</h3>
+        <p>We'll review it and email you at the address you gave — usually within a day. Watch for a message from <b style="color:var(--tx)">clearance@zoidlab.ai</b>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('regform');
+      var success = document.getElementById('success');
+      var err = document.getElementById('err');
+      var btn = document.getElementById('submitbtn');
+
+      // preselect project from ?project=slug
+      var params = new URLSearchParams(location.search);
+      var pre = params.get('project');
+      if (pre) {
+        var sel = document.getElementById('project');
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === pre) { sel.selectedIndex = i; break; }
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        err.style.display = 'none';
+        btn.disabled = true;
+        btn.textContent = 'SUBMITTING…';
+
+        var data = {
+          name: form.name.value.trim(),
+          email: form.email.value.trim(),
+          project: form.project.value,
+          want: form.want.value,
+          github: form.github.value.trim(),
+          reason: form.reason.value.trim()
+        };
+
+        fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.j && res.j.error ? res.j.error : 'Something went wrong.');
+            form.style.display = 'none';
+            success.style.display = 'block';
+          })
+          .catch(function (ex) {
+            err.textContent = ex.message || 'Could not submit. Please try again.';
+            err.style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = 'SUBMIT REQUEST';
+          });
+      });
+    })();
+  </script>
+</Base>
