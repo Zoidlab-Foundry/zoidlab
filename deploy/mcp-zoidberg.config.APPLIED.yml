@@ -1,0 +1,36 @@
+tunnel: f219761d-4111-4963-bcf5-45b479322b99
+credentials-file: /home/mike/.cloudflared/f219761d-4111-4963-bcf5-45b479322b99.json
+
+ingress:
+  # --- zoidlab.ai main showcase site (added 2026-07-05) ---
+  - hostname: zoidlab.ai
+    service: http://localhost:8090
+  - hostname: www.zoidlab.ai
+    service: http://localhost:8090
+  # --- existing services ---
+  - hostname: assetforge.zoidlab.ai
+    service: http://localhost:8080
+    originRequest:
+      noTLSVerify: true
+      connectTimeout: 30s
+  - hostname: mcp.zoidlab.ai
+    service: http://localhost:8809
+    originRequest:
+      disableChunkedEncoding: true
+      noTLSVerify: true
+      http2Origin: false
+  - hostname: claw.zoidlab.ai
+    service: http://localhost:18789
+  - hostname: console.zoidlab.ai
+    service: http://localhost:7681
+  - hostname: kdp.zoidlab.ai
+    service: http://localhost:5421
+  - hostname: search.zoidlab.ai
+    service: http://localhost:5420
+  - hostname: docs.zoidlab.ai
+    service: http://localhost:8100
+  - hostname: orb.zoidlab.ai
+    service: http://localhost:8787
+  - hostname: quant.zoidlab.ai
+    service: http://localhost:8788
+  - service: http_status:404

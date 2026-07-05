@@ -14,10 +14,15 @@
 - **Access model:** register → **manual approval** → member gets a private grant link
   offering **repo invite** (GitHub) and/or **secrets-cleared prototype download** + docs,
   based on what they asked for.
-- **Current deploy:** site + access server run together on **zoidberg** as a systemd
-  service (`zoidlab.service`) on **:8080**, live on the LAN at http://10.0.0.205:8080.
-  Admin dashboard at `/admin?key=<ADMIN_KEY>` (key in `server/.env`). Cloudflare/Caddy
-  fronting comes next (section 5).
+- **Live in production:** https://zoidlab.ai (+ www) as of 2026-07-05. Site + access
+  server run on **zoidberg** as `zoidlab.service` on **:8090**, exposed via the existing
+  **`mcp-zoidberg` Cloudflare tunnel** (no Caddy — this environment routes tunnel →
+  localhost port directly). Admin at `/admin?key=<ADMIN_KEY>` (key in `server/.env`).
+- **Tunnel note:** apex + www were *added* to `/etc/cloudflared/config.yml` (the
+  service's authoritative config, NOT `~/.cloudflared/config.yml` which is stale).
+  Original backed up on-box as `config.yml.bak.pre-zoidlab-apex` and locally in the
+  session scratchpad. Port 8080 was vacated (it belongs to the defunct
+  `assetforge.zoidlab.ai` mapping — left in place, not ours to remove).
 
 ## 1. What zoidlab.ai is
 
