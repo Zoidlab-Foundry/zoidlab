@@ -14,6 +14,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { sendApprovalEmail, emailConfigured } from './email.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -154,6 +155,10 @@ app.post('/admin/decide', checkKey, express.urlencoded({ extended: false }), (re
     const t = row.grant_token || token();
     db.prepare(`UPDATE registrations SET status='approved', grant_token=?, decided_at=? WHERE id=?`)
       .run(t, nowISO(), id);
+    // fire-and-forget approval email; never blocks the redirect
+    const proj = PROJECTS[row.project] || { name: row.project };
+    sendApprovalEmail({ to: row.email, name: row.name, projectName: proj.name, grantToken: t })
+      .catch((e) => console.error('[email] unexpected:', e));
   } else {
     db.prepare(`UPDATE registrations SET status='denied', decided_at=? WHERE id=?`)
       .run(nowISO(), id);
