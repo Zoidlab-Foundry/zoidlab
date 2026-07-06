@@ -23,6 +23,16 @@
   Original backed up on-box as `config.yml.bak.pre-zoidlab-apex` and locally in the
   session scratchpad. Port 8080 was vacated (it belongs to the defunct
   `assetforge.zoidlab.ai` mapping — left in place, not ours to remove).
+- **Approval email (live 2026-07-05):** approving a request sends a branded email via
+  **Resend**. Interim setup: sends **from `ZOIDLAB <clearance@nyquest.ai>`** (nyquest.ai
+  is already a verified Resend domain) with **reply-to `michael@256kmagic.com`**.
+  Verified end-to-end (Resend accepted, id returned). Code in `server/email.js`,
+  env in `server/.env` (RESEND_API_KEY = the Nyquest send-only key).
+  - **To move to true zoidlab.ai branding later:** add zoidlab.ai as a Resend domain
+    (needs full-access Resend key or dashboard) + add its DKIM/SPF to Cloudflare (needs a
+    token scoped to the zoidlab.ai zone — the on-box CF token can't see that zone), then
+    set MAIL_FROM=`clearance@zoidlab.ai`. Set up Cloudflare Email Routing (MX) for
+    zoidlab.ai inbound and flip MAIL_REPLY_TO to `hello@zoidlab.ai`.
 
 ## 1. What zoidlab.ai is
 
