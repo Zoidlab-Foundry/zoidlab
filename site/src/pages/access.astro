@@ -11,6 +11,11 @@ import { projects } from '../data/projects.js';
       approved, you get a private link to either <b style="color:var(--tx)">join the repo</b>
       or <b style="color:var(--tx)">download a secrets-cleared prototype</b> with full docs.
     </p>
+    <p class="sub" style="margin-top:14px;font-size:15px;">
+      Looking for the <b style="color:var(--tx)">live apps</b> — the Workflow Builder, the Marketplace, or the
+      Foundry hub? Those don't need this form. Just <a href="https://foundry.zoidlab.ai" style="color:var(--ac)">open Foundry</a>
+      and sign in with your <b style="color:var(--tx)">Nyquest Pro</b> account — your Nyquest identity is your ZoidLab login.
+    </p>
   </section>
 
   <div class="formcard">
@@ -28,7 +33,7 @@ import { projects } from '../data/projects.js';
           <label for="project">WHICH PROJECT</label>
           <select id="project" name="project" required>
             <option value="">Select a project…</option>
-            {projects.map((p) => <option value={p.slug}>{p.name}</option>)}
+            {projects.filter((p) => p.access !== 'nyquest').map((p) => <option value={p.slug}>{p.name}</option>)}
             <option value="all">Everything in the lab</option>
           </select>
         </div>

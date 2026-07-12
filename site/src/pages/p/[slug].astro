@@ -17,6 +17,7 @@ function dotClass(status) {
 const cta = project.access === 'request'
   ? { label: 'REQUEST ACCESS', note: project.deliverables }
   : { label: 'JOIN THE WAITLIST', note: project.deliverables };
+const isLive = project.access === 'nyquest';
 ---
 <Base title={`${project.name} — ZOIDLAB`} description={project.tagline}>
   <article class="detail">
@@ -35,11 +36,23 @@ const cta = project.access === 'request'
       {project.stack.map((s) => <span class="chip">{s}</span>)}
     </div>
 
-    <div class="accessbox">
-      <div class="in2">
-        <p><b>{cta.note}</b> Access is granted after a quick review — see the access page for how it works.</p>
-        <a class="pill solid" href={`/access?project=${project.slug}`}>{cta.label}</a>
+    {isLive ? (
+      <div class="accessbox">
+        <div class="in2">
+          <p><b>Live now.</b> {project.accessNote}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="pill solid" href={project.url} target="_blank" rel="noopener">LAUNCH APP →</a>
+            <a class="pill" href="https://app.nyquest.ai" target="_blank" rel="noopener">GET A NYQUEST ACCOUNT</a>
+          </div>
+        </div>
       </div>
-    </div>
+    ) : (
+      <div class="accessbox">
+        <div class="in2">
+          <p><b>{cta.note}</b> Access is granted after a quick review — see the access page for how it works.</p>
+          <a class="pill solid" href={`/access?project=${project.slug}`}>{cta.label}</a>
+        </div>
+      </div>
+    )}
   </article>
 </Base>
