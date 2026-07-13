@@ -48,7 +48,7 @@ export const projects = [
     access: 'nyquest',
     url: 'https://rag.zoidlab.ai',
     tagline: 'Build, test, and deploy trusted AI knowledge systems',
-    blurb: 'Foundry Package 05 — turn documents and structured data into governed AI knowledge. Citation-first RAG with chunk inspection, retrieval testing, and evaluation. No source, no swagger.',
+    blurb: 'Turn documents and structured data into governed AI knowledge. Citation-first RAG with chunk inspection, retrieval testing, and evaluation — every answer shows its receipts.',
     stack: ['Next.js', 'FastAPI', 'Nyquest SSO'],
     body: [
       'RAG Builder is Nyquest\'s enterprise knowledge control plane. Create knowledge bases, ingest documents (TXT/Markdown/CSV/JSON/HTML), inspect every chunk with its source and citation, test retrieval (what is retrieved and why), ask questions and get source-backed answers with citations and a grounding score, evaluate quality, and govern risk — then export a portable Nyquest RAG Package.',
@@ -66,7 +66,7 @@ export const projects = [
     access: 'nyquest',
     url: 'https://trustgate.zoidlab.ai',
     tagline: 'Define, test, and enforce AI usage policies',
-    blurb: 'Foundry Package 06 — the AI policy engine. Answers one question: is this AI action allowed? Define, test, enforce, and audit AI usage policies with a deterministic engine.',
+    blurb: 'The AI policy engine that answers one question: is this AI action allowed? Define, test, enforce, and audit AI usage policies with a deterministic decision engine — not an LLM\'s guess.',
     stack: ['Next.js', 'FastAPI', 'Nyquest SSO'],
     body: [
       'TrustGate is the enterprise control layer for what AI is allowed to do. Author policies (no secrets in prompts, PII stays on approved providers, approved models only, human-approval workflows, RAG citation requirements, token/cost ceilings, memory-write and tool-usage rules, logging) and test any proposed AI action against them.',
@@ -84,7 +84,7 @@ export const projects = [
     access: 'nyquest',
     url: 'https://spendguard.zoidlab.ai',
     tagline: 'See where AI spend goes — and cut it',
-    blurb: 'Foundry Package 07 — the AI cost optimizer. Cost breakdowns by model, provider, and project, budgets with live alerts, and a savings simulator that recomputes your real usage on a cheaper model.',
+    blurb: 'The AI cost optimizer. Break spend down by model, provider, and project, set budgets with live alerts, and run a savings simulator that recomputes your real usage on a cheaper model.',
     stack: ['Next.js', 'FastAPI', 'Nyquest SSO'],
     body: [
       'SpendGuard turns a raw usage ledger into answers: where the money goes, which model dominates, and what a switch would save. Costs are computed from real token counts against published list prices — the arithmetic is exact, not estimated.',
@@ -102,7 +102,7 @@ export const projects = [
     access: 'nyquest',
     url: 'https://modelbench.zoidlab.ai',
     tagline: 'Which model wins on your workload?',
-    blurb: 'Foundry Package 08 — the model benchmark lab. Run your prompts across models on the live relay and measure speed, cost, and quality with real calls — real numbers, not marketing.',
+    blurb: 'The model benchmark lab. Run your prompts across models on the live relay and measure speed, cost, and quality with real calls — real numbers, not marketing.',
     stack: ['Next.js', 'FastAPI', 'Nyquest relay'],
     body: [
       'ModelBench answers which model to use by measuring, not guessing. Build prompt suites (or use the seeded reasoning / coding / summarization sets), pick the models to compare, and each prompt runs against each model on the live Nyquest relay.',
@@ -120,7 +120,7 @@ export const projects = [
     access: 'nyquest',
     url: 'https://eval.zoidlab.ai',
     tagline: 'Is this AI good enough to ship?',
-    blurb: 'Foundry Package 09 — the AI evaluation lab. Score your AI\'s answers against criteria with an LLM judge and get a production-readiness verdict from real relay runs.',
+    blurb: 'The AI evaluation lab. Score your AI\'s answers against your own criteria with an LLM judge and get a clear production-readiness verdict from real relay runs.',
     stack: ['Next.js', 'FastAPI', 'Nyquest relay'],
     body: [
       'Eval answers the go/no-go question. Define a target (a model plus its system prompt), a test set of prompts, and the criteria that matter (accuracy, relevance, completeness, clarity, safety, or your own). Each case is answered by the target on the live relay, then scored by a judge model against every criterion.',
@@ -138,7 +138,7 @@ export const projects = [
     access: 'nyquest',
     url: 'https://memorymaker.zoidlab.ai',
     tagline: 'Design, govern, and deploy AI memory systems',
-    blurb: 'Foundry Package 04 — the control plane for how AI remembers, forgets, retrieves, expires, and protects information. Inspectable, governed, tenant-aware memory.',
+    blurb: 'The control plane for how AI remembers, forgets, retrieves, expires, and protects information. Inspectable, governed, tenant-aware memory.',
     stack: ['Next.js', 'FastAPI', 'Nyquest SSO'],
     body: [
       'MemoryMaker is the AI Memory Studio for Nyquest. Create memory projects and stores, ingest knowledge, inspect every stored memory, test recall (what is retrieved and why), define remember/forget/expiration/redaction rules, and govern risk, PII, retention, and right-to-be-forgotten — then export a portable Nyquest Memory Package.',
