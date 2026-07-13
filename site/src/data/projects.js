@@ -197,7 +197,7 @@ export const projects = [
     body: [
       'VisionLab reads images the way you would name the result: define an extraction task (a prompt plus the typed fields you want), point it at an invoice, menu, screenshot, or diagram, and it returns structured JSON with a confidence score, the evidence it used, and flags for any secrets or PII it spotted.',
       'Every run is a real vision call on the live Nyquest relay — cost and tokens are measured, not estimated — and each extraction task exports as a portable Nyquest Vision Package.',
-      'A Pro workspace gated behind Nyquest Pro, enforced on both the frontend and the backend.',
+      'Enterprise-grade underneath: database-enforced per-tenant isolation, durable tracked jobs that survive restarts, and image bytes in S3 object storage. A Pro workspace gated behind Nyquest Pro, enforced on both the frontend and the backend.',
     ],
     accessNote: 'Requires a Nyquest Pro subscription. Real vision extraction — measured cost, honest confidence.',
     deliverables: 'Live now — sign in with your Nyquest Pro account.',
@@ -215,7 +215,7 @@ export const projects = [
     body: [
       'VoiceLab is where you design and stress-test voice agents before they ever touch a phone line. Give an agent a persona, a goal, and hard guardrails; define the caller it will face; then run a real simulated call where the agent and a simulated caller both speak through the live Nyquest relay, bounded by a turn cap.',
       'An LLM judge then scores the transcript: was the goal achieved, did the guardrails hold, what was the tone. The MVP runs as a text simulation, structured so a streaming-audio or telephony transport can be layered underneath without a redesign.',
-      'A Pro workspace gated behind Nyquest Pro, enforced frontend and backend.',
+      'Enterprise-grade underneath: database-enforced per-tenant isolation and durable tracked jobs (queued, running, succeeded, failed, timed-out) that survive restarts. A Pro workspace gated behind Nyquest Pro, enforced frontend and backend.',
     ],
     accessNote: 'Requires a Nyquest Pro subscription. Real relay conversations, judge-scored for goal and guardrails.',
     deliverables: 'Live now — sign in with your Nyquest Pro account.',
@@ -233,7 +233,7 @@ export const projects = [
     body: [
       'MCPLab brings governance to MCP. Register a connector, then discover its tools with a real Model Context Protocol handshake (JSON-RPC initialize + tools/list); govern which tools are callable with an allow-list, a risk level, and a human-approval gate; test-call tools for real; and freeze immutable, integrity-hashed connector versions.',
       'Discovery and test are genuinely real for reachable HTTP MCP endpoints and SSRF-guarded; stdio and auth-gated servers are governed and versioned but honestly reported as not-callable from the control plane. Secrets are never stored — a connector holds an auth reference, and credentials are supplied only at call time.',
-      'A Pro workspace gated behind Nyquest Pro, enforced frontend and backend. Export a portable Nyquest MCP Connector Package.',
+      'Enterprise-grade underneath: database-enforced per-tenant isolation and durable tracked jobs for every tool call. A Pro workspace gated behind Nyquest Pro, enforced frontend and backend. Export a portable Nyquest MCP Connector Package.',
     ],
     accessNote: 'Requires a Nyquest Pro subscription. Real MCP handshakes, governed tool calls, no stored secrets.',
     deliverables: 'Live now — sign in with your Nyquest Pro account.',
@@ -251,7 +251,7 @@ export const projects = [
     body: [
       'SwarmLab turns one task into a team. Define agents with distinct roles and a typed handoff graph — who may pass control to whom — then run the swarm on a task where each agent takes a real turn on the live Nyquest relay and hands off along the declared edges.',
       'The orchestrator enforces the handoff contract (an undeclared edge is rejected, not followed), bounds runtime with a max-steps ceiling, and records a full step-by-step trace so any run can be replayed. Each swarm exports as a portable Nyquest Swarm Package.',
-      'A Pro workspace gated behind Nyquest Pro, enforced frontend and backend.',
+      'Enterprise-grade underneath: database-enforced per-tenant isolation and durable tracked jobs running on a real worker queue with retries and dead-lettering. A Pro workspace gated behind Nyquest Pro, enforced frontend and backend.',
     ],
     accessNote: 'Requires a Nyquest Pro subscription. Real multi-agent runs — enforced handoffs, bounded and replayable.',
     deliverables: 'Live now — sign in with your Nyquest Pro account.',
