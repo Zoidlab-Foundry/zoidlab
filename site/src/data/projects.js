@@ -16,7 +16,7 @@ export const projects = [
     blurb: 'The front door to every live ZoidLab app. Sign in once with Nyquest and launch the Builder, the Marketplace, and whatever ships next.',
     stack: ['Next.js', 'Nyquest SSO', 'Cloudflare'],
     body: [
-      'Foundry is the hub for the ZoidLab platform — one workspace that gathers every live app behind a single Nyquest sign-in. Open it, and your Builder workflows and installed Marketplace agents are one click away.',
+      'Foundry is the hub for the ZoidLab platform — one workspace that gathers all thirteen live apps behind a single Nyquest sign-in, with live counts of your knowledge bases, memory stores, prompts, and workflows. Every app links back to the hub from its nav, and each opens with a built-in guide, so the first run is never a guess. Underneath, the whole suite runs on Postgres with database-enforced tenant isolation and verified nightly backups.',
       'Access is through Nyquest: you sign in with your Nyquest account and a Pro or Teams plan unlocks the workspace. There is no separate ZoidLab login — your Nyquest identity carries across every *.zoidlab.ai app.',
     ],
     accessNote: 'Requires a Nyquest Pro or Teams account. Open Foundry and sign in with Nyquest.',
@@ -33,7 +33,7 @@ export const projects = [
     blurb: 'Drag AI, logic, and integration nodes onto a canvas, wire them into a workflow, run it live, and deploy it as a webhook or schedule — all on the Nyquest runtime.',
     stack: ['Next.js', 'FastAPI', 'Nyquest relay'],
     body: [
-      'The Workflow Builder is a visual orchestration studio for Nyquest. Compose LLM calls, branching logic, human-approval steps, and integrations into a runnable graph; test it with live highlighting; then deploy it as an API webhook or a schedule. Native Nyquest nodes cover image, speech, music, video, and multi-step agents.',
+      'The Workflow Builder is a visual orchestration studio for Nyquest — and the control room for the whole Foundry. Compose LLM calls, branching logic, human-approval steps, and integrations into a runnable graph, then chain the other apps as native nodes: query a RAG knowledge base, recall memories, run a governed prompt, extract from images with VisionLab, simulate a VoiceLab agent, call a governed MCP tool, or hand a task to a SwarmLab multi-agent team. Test with live highlighting; deploy as an API webhook or a schedule.',
       'Every run bills your own Nyquest wallet, and Nyquest\'s compression and multi-model routing are applied automatically. Your workflows are private to your account.',
       'Access is through Nyquest — sign in with your Nyquest account. A Pro or Teams plan unlocks the Builder.',
     ],
