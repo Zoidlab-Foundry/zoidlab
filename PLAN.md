@@ -63,7 +63,7 @@ Each registry entry:
 | `links` | repo, demo, docs, endpoint |
 | `body` | longer write-up for the detail page |
 
-Launch roster: AIR-RAID, Evo Italian, FIN-NODE, Hetzner MCP, Unity MCP relay,
+Launch roster: AIR-RAID, a client restaurant concierge, FIN-NODE, Hetzner MCP, Unity MCP relay,
 Nyquest Relay API — plus everything new lands here by default.
 
 ## 3. Site map
