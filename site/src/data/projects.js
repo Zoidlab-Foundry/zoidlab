@@ -16,7 +16,7 @@ export const projects = [
     blurb: 'The front door to every live ZoidLab app. Sign in once with Nyquest and launch the Builder, the Marketplace, and whatever ships next.',
     stack: ['Next.js', 'Nyquest SSO', 'Cloudflare'],
     body: [
-      'Foundry is the hub for the ZoidLab platform — one workspace that gathers all thirteen live apps behind a single Nyquest sign-in, with live counts of your knowledge bases, memory stores, prompts, and workflows. Every app links back to the hub from its nav, and each opens with a built-in guide, so the first run is never a guess. Underneath, the whole suite runs on Postgres with database-enforced tenant isolation and verified nightly backups.',
+      'Foundry is the hub for the ZoidLab platform — one workspace that gathers all sixteen live apps behind a single Nyquest sign-in, with live counts of your knowledge bases, memory stores, prompts, and workflows. Every app links back to the hub from its nav, and every app now carries its own AI assistant — ask it questions about your data, have it walk you through a task step by step, or let it do the work and approve each change before it happens. The hub itself answers 'which app do I use for this?' and sends you straight there. Underneath, the whole suite runs on Postgres with database-enforced tenant isolation and verified nightly backups.',
       'Access is through Nyquest: you sign in with your Nyquest account and a Pro or Teams plan unlocks the workspace. There is no separate ZoidLab login — your Nyquest identity carries across every *.zoidlab.ai app.',
     ],
     accessNote: 'Requires a Nyquest Pro or Teams account. Open Foundry and sign in with Nyquest.',
